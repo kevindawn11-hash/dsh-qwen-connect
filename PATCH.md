@@ -70,8 +70,25 @@ dsh plugin --profile desktop add file:D:/千问办公/dsh-qwenwork-connect
 
 ## 已验证 / 未验证
 
-- 已验证：同一份 target 形状在 0.2.2-rc.5 与 0.2.3-alpha.3 的两套 `validateTarget` 下都通过；上游 1.2.1 原样在 0.2.2-rc.5 上复现该报错。
-- 未验证：没有真实带图往返的自动化用例。宿主 0.2.2-rc.5 的整条图片链路（`validateTarget` → `probeImage` → 编码 → base64 装箱）逐项比对过签名与字段，但真机带图请求仍需人工确认。
+**契约层（可复现）**：从官方 `app.asar` 抽出宿主真实的 `@deepseek-ai/dsh-attachment-local@0.2.2-rc.5`，按其 `lib/index.js:754-762` 的 `validateTarget()` 逐行复刻校验逻辑，喂给本 fork `imageRequestTarget()` 的真实返回值：
+
+```
+target = {"width":2364,"height":1773,"maxImageBytes":1048576,"maxBytes":1048576,"imageTargetBytes":1048576}
+0.2.2-rc.5 validateTarget: PASS
+0.2.3-alpha.x contract:  PASS
+```
+
+对照组（上游 1.2.1 原样形状，无 `maxBytes`）：
+
+```
+upstream 1.2.1 shape on 0.2.2-rc.5: FAIL -> Image request maxBytes must be a positive integer. | code=INVALID_ATTACHMENT_REF
+```
+
+**运行时层**：已在本机把两个 profile（desktop / web）的依赖从 npm `^1.2.1` 换成 `file:D:/千问办公/dsh-qwenwork-connect`，重启后宿主加载的是本仓库产物——`dist/host/index.js` 的 sha256 在三处（仓库、desktop、web）均为 `39723fab0cc7763b7621401d02579708196685d69f3d5b0bf0c7429778dba8a9`，插件路由 `/plugins/dsh-qwenwork-connect/status` 返回 200 且账号态正常。
+
+**未验证**：没有真实带图往返的自动化用例。`validateTarget()` 之后还有 `probeImage` → 编码阶梯 → base64 装箱，这些环节的签名与字段已逐项比对，但真机带图请求仍需人工确认。
+
+**注意**：`file:` 依赖是**整树复制**而非软链，改仓库代码后必须重新 `pnpm install` 才生效。
 
 ## 上游状态
 
