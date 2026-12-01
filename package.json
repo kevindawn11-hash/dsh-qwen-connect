@@ -1,9 +1,15 @@
 {
   "name": "dsh-qwenwork-connect",
-  "version": "1.2.1-patched.1",
-  "description": "千问办公（QwenWork）的 DSH 原生模型提供方：Device Flow 登录、直连官方网关、原生 LlmAdapter（零本地回环代理），支持国内版 .cn 与国际版 .ai 双站点",
+  "version": "1.2.1-patched.2",
+  "description": "千问办公（QwenWork）的 DSH 原生模型提供方：Device Flow 登录、直连官方网关、原生 LlmAdapter（零本地回环代理），支持国内版 .cn 与国际版 .ai 双站点。本仓库为 1.2.1 的修补 fork，恢复 DSH 0.2.2 稳定线所需的 ImageRequestTarget.maxBytes",
   "license": "MIT",
   "author": "AaIchhe",
+  "contributors": [
+    {
+      "name": "kevindawn11-hash",
+      "url": "https://github.com/kevindawn11-hash"
+    }
+  ],
   "type": "module",
   "main": "./dist/host/index.js",
   "bin": {
@@ -24,7 +30,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/AlaIchhe/dsh-qwenwork-connect.git"
+    "url": "git+https://github.com/kevindawn11-hash/dsh-qwen-connect.git"
+  },
+  "homepage": "https://github.com/kevindawn11-hash/dsh-qwen-connect#readme",
+  "bugs": {
+    "url": "https://github.com/kevindawn11-hash/dsh-qwen-connect/issues"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -40,6 +50,7 @@
     "icon.svg",
     "cordis.patch.yml",
     "README.md",
+    "PATCH.md",
     "LICENSE",
     "THIRD-PARTY-NOTICES.md"
   ],

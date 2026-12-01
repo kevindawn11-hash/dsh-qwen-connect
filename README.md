@@ -1,5 +1,28 @@
 # dsh-qwenwork-connect
 
+> **这是 `AlaIchhe/dsh-qwenwork-connect` 1.2.1 的修补 fork，不是原版。**
+>
+> 原版在 DSH **0.2.2 稳定线**（含当前桌面版 0.2.2-rc.5）上，任何带图请求都会在 `validateTarget` 处直接抛
+> `Image request maxBytes must be a positive integer.`（`INVALID_ATTACHMENT_REF`），表现为"有图就零输出"。
+> 原因：上游为适配 DSH 0.2.3 的字段改名，把 `imageRequestTarget()` 单向切到新形状，删掉了 0.2.2 仍在强校验的 `maxBytes`。
+>
+> 本 fork 只改这一处：同时输出 `maxBytes` / `maxImageBytes` / `imageTargetBytes`，两个宿主都会忽略自己不认识的键，
+> 因此同一份构建在 0.2.2 与 0.2.3 两条线上都能工作。
+>
+> 完整根因、契约对照与验证边界见 **[PATCH.md](./PATCH.md)**。
+> 原始作者 **AaIchhe**（https://github.com/AlaIchhe/dsh-qwenwork-connect），MIT 许可与版权声明原样保留。
+> 本 fork 由 **kevindawn11-hash**（https://github.com/kevindawn11-hash）维护，仅做兼容性修补，不改变任何功能行为。
+
+## 安装这个 fork
+
+```bash
+dsh plugin --profile desktop add file:D:/千问办公/dsh-qwenwork-connect
+```
+
+或把 profile `package.json` 的依赖改成 `"dsh-qwenwork-connect": "file:D:/千问办公/dsh-qwenwork-connect"` 后 `pnpm install` 并重启 DSH。
+
+---
+
 将千问办公（QwenWork）以**原生 DSH `LlmAdapter`** 方式接入 DeepSeek Harness（DSH）的模型提供方插件。
 
 同时支持**国内版（`.cn`）**与**国际版（`.ai`）**两个站点，原生支持 **工具调用（Tool Calls）**、**图片输入（含自动卸载预算）**、**多轮上下文**、**实时用量统计** 与 **双站点独立模型开关**。

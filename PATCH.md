@@ -1,6 +1,18 @@
 # dsh-qwenwork-connect-patched
 
-`dsh-qwenwork-connect` **1.2.1** 的本地修补版，只改一处：恢复 `ImageRequestTarget.maxBytes`，让插件在 DSH **0.2.2-rc.5**（当前桌面稳定版）上带图请求不再必失败。
+`dsh-qwenwork-connect` **1.2.1** 的兼容性修补 fork，只改一处：恢复 `ImageRequestTarget.maxBytes`，让插件在 DSH **0.2.2-rc.5**（当前桌面稳定版）上带图请求不再必失败。
+
+**原作者：[AaIchhe](https://github.com/AlaIchhe)**（[AlaIchhe/dsh-qwenwork-connect](https://github.com/AlaIchhe/dsh-qwenwork-connect)）。
+本 fork 的全部代码、架构与文档均出自原作者；本仓库只做下述一处兼容性修补，不改变任何功能行为，MIT 许可与版权声明原样保留。
+维护者：[kevindawn11-hash](https://github.com/kevindawn11-hash)。
+
+## 版本历史
+
+| 版本 | 内容 |
+| --- | --- |
+| `1.2.1` | 上游原版（AaIchhe），发布于 npm，2026-11-29 |
+| `1.2.1-patched.1` | 本 fork 首版：`imageRequestTarget()` 三键双写，修复 0.2.2 稳定线带图必失败 |
+| `1.2.1-patched.2` | 补充 fork 声明与原作者署名；`package.json` 的 `repository`/`homepage`/`bugs` 指向本仓库，新增 `contributors`，`files` 纳入 `PATCH.md`。**代码与 .1 完全相同** |
 
 ## 为什么
 
@@ -63,8 +75,16 @@ dsh plugin --profile desktop add file:D:/千问办公/dsh-qwenwork-connect
 
 ## 上游状态
 
-`AlaIchhe/dsh-qwenwork-connect` 的 [issue #5](https://github.com/AlaIchhe/dsh-qwenwork-connect/issues/5) 是**反方向**的报告（0.2.3 上缺新字段），已 closed。本仓库针对的是那次修复引入的稳定线回归，尚未向上游提交。
+`AlaIchhe/dsh-qwenwork-connect` 的 [issue #5](https://github.com/AlaIchhe/dsh-qwenwork-connect/issues/5) 是**反方向**的报告（0.2.3 上缺新字段），已 closed。本仓库针对的是那次修复引入的稳定线回归，尚未向上游提交 issue 或 PR。
+
+如果上游愿意采用，最小改动就是上面那段 diff——两个宿主都忽略未知键，因此对 0.2.3 方向零风险。
 
 ## 许可
 
-与原包一致，MIT。原始版权归 `AaIchhe`。
+与原包一致，MIT。原始版权归原作者 **AaIchhe** 所有，见 `LICENSE` 与 `THIRD-PARTY-NOTICES.md`。
+本 fork 的修补部分同样以 MIT 发布。
+
+## 如何反馈
+
+本 fork 只维护这一处兼容性修补。**功能问题、新特性请提给上游** [AlaIchhe/dsh-qwenwork-connect](https://github.com/AlaIchhe/dsh-qwenwork-connect)。
+只有当问题明确是"0.2.2 稳定线上带图失败"时，才提到本仓库。
